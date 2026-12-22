@@ -13,7 +13,7 @@ jobs:
   release-please:
     if: ${{ github.repository == 'Gitlawb/openclaude' }}
     name: Release Please
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: write
       pull-requests: write
@@ -33,7 +33,7 @@ jobs:
     name: Publish to npm
     needs: release-please
     if: ${{ needs.release-please.outputs.release_created == 'true' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: release
     permissions:
       contents: read
@@ -92,7 +92,7 @@ jobs:
     name: Build & Push Docker Image
     needs: release-please
     if: ${{ needs.release-please.outputs.release_created == 'true' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       packages: write
